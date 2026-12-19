@@ -28,7 +28,7 @@ SOCKOPT='{"tcpFastOpen": true, "tcpKeepAliveInterval": 30, "tcpCongestion": "bbr
   echo '    ,'
   inbound 10002 "{\"network\": \"ws\", \"security\": \"none\", \"wsSettings\": {\"path\": \"/${WS_PATH}-w\"}, \"sockopt\": ${SOCKOPT}}"
   echo '    ,'
-  inbound 10003 "{\"network\": \"xhttp\", \"security\": \"none\", \"xhttpSettings\": {\"path\": \"/${WS_PATH}-y\", \"mode\": \"packet-up\", \"xPaddingBytes\": \"500-1500\"}, \"sockopt\": ${SOCKOPT}}"
+  inbound 10003 "{\"network\": \"xhttp\", \"security\": \"none\", \"xhttpSettings\": {\"path\": \"/${WS_PATH}-y\", \"mode\": \"packet-up\", \"xPaddingBytes\": \"100-500\", \"scMaxEachPostBytes\": \"131072-262144\", \"scMinPostsIntervalMs\": \"10-30\"}, \"sockopt\": ${SOCKOPT}}"
   echo '  ],'
   echo "  \"outbounds\": [{\"protocol\": \"freedom\", \"streamSettings\": {\"sockopt\": {\"tcpFastOpen\": true, \"tcpKeepAliveInterval\": 30, \"tcpCongestion\": \"bbr\", \"domainStrategy\": \"UseIPv4\"}}}]"
   echo '}'
