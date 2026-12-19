@@ -41,6 +41,11 @@ error_log /dev/stderr warn;
 events { worker_connections 1024; }
 http {
   access_log off;
+  client_body_temp_path /tmp/nginx-client-body;
+  proxy_temp_path /tmp/nginx-proxy;
+  fastcgi_temp_path /tmp/nginx-fastcgi;
+  uwsgi_temp_path /tmp/nginx-uwsgi;
+  scgi_temp_path /tmp/nginx-scgi;
   tcp_nodelay on;
   sendfile on;
   gzip off;
@@ -91,4 +96,6 @@ if ! kill -0 "$XRAY_PID" 2>/dev/null; then
   echo "xray failed to start" >&2
   exit 1
 fi
+mkdir -p /tmp/nginx-client-body /tmp/nginx-proxy /tmp/nginx-fastcgi /tmp/nginx-uwsgi /tmp/nginx-scgi
+nginx -t -c /tmp/nginx.conf
 exec nginx -c /tmp/nginx.conf -g 'daemon off;'
