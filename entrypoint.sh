@@ -15,7 +15,7 @@ cat > /tmp/config.json <<EOF
     "streamSettings": {
       "network": "xhttp",
       "security": "none",
-      "xhttpSettings": {"path": "/${WS_PATH}-x", "mode": "auto", "xPaddingBytes": "10-100"},
+      "xhttpSettings": {"path": "/${WS_PATH}-x", "mode": "packet-up", "xPaddingBytes": "100-1000"},
       "sockopt": {"tcpFastOpen": true, "tcpKeepAliveInterval": 30, "tcpCongestion": "bbr"}
     },
     "sniffing": {"enabled": true, "destOverride": ["http", "tls", "quic"], "routeOnly": true}
